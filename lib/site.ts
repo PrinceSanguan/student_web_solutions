@@ -16,3 +16,6 @@ export const TIKTOK_URL = 'https://www.tiktok.com/@studentwebsolutions';
 export const GITHUB_URL = 'https://github.com/PrinceSanguan';
 
 export const MARK_PATH = '/assets/images/sws-mark.png';
+
+/** The picture Facebook and Messenger show when someone shares the link. 1200x630. */
+export const SHARE_PATH = '/assets/images/sws-share.jpg';

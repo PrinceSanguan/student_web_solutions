@@ -24,7 +24,7 @@ export interface App {
 const release = (repo: string) => `https://github.com/PrinceSanguan/${repo}/releases/latest`;
 
 /** What we offer, shown at the top of the page. */
-export const OFFERS = ['Mobile apps', 'Websites and business systems', 'Games', 'Capstone systems'];
+export const OFFERS = ['Custom business systems', 'Websites', 'Mobile apps', 'Games'];
 
 /** Banners on the first screen. Six fill it without scrolling. */
 export const TOP_APPS = ['kara-okay', 'biyaherong-chess-coach', 'radio-okay', 'tsekmo', 'ngiti-mo', 'block-okay'];

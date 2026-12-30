@@ -7,7 +7,7 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 ## Stack
 
 Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4. A one-page site for
-"Student Web Solutions": our apps, our websites and capstone systems, and the Facebook page.
+"Student Web Solutions": our apps, our systems and websites, and the Facebook page.
 
 **The site is fully static: no database, no auth, no writes.**
 
@@ -17,9 +17,15 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4. A one-page sit
 - The owner wants it simple: plain words, no tech stack, no animation, no SEO copy.
 - The offer and the six app banners must fit on the first screen without scrolling, on a 1366x620
   viewport and on a 360x640 phone.
+- Lead with high-end business systems. Do not offer capstone or thesis work any more.
 - Never show a price anywhere, including inside banner images.
 - List only our own work. Never add client or employer sites or screenshots.
 - Colours and the Oswald headline font come from the brand kit and match the app banners.
+- The clay pictures are stills, not live 3D: `clay-offers.webp` (one model per offer, so update it if
+  `OFFERS` changes), `clay-salamat.webp`, and `sws-share.jpg` (the 1200x630 Facebook link preview).
+  Their sources are `clay/*.js`. three.js is not a dependency. To re-render, in an empty folder outside
+  the project run `npm install claymation@1.7.0 three@0.162.0`, then
+  `npx claymation <path>/clay/offers.js --still 0 --clear --ss 3 --out offers`, and save the PNG as WebP.
 - `SITE_URL` is fixed in `lib/site.ts`. It is not an environment variable any more.
 - `/capstone` and `/services` redirect to `/` in `next.config.ts`. The catalog, services, SEO and
   `components/ui` sections below describe code that is still in the repo but unreachable.

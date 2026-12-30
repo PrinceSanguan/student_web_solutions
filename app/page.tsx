@@ -69,7 +69,7 @@ export default function HomePage() {
                         </ul>
                     </div>
 
-                    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:row-span-2 lg:grid-cols-2">
+                    <ul className="grid grid-cols-2 content-start gap-3 sm:grid-cols-3 lg:row-span-2 lg:grid-cols-2">
                         {topApps.map((app) => (
                             <li key={app.slug}>
                                 <a href={`#${app.slug}`} className={`block rounded-lg hover:opacity-90 ${focus}`}>
@@ -87,20 +87,31 @@ export default function HomePage() {
                         ))}
                     </ul>
 
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 self-start">
-                        <a
-                            href={FACEBOOK_URL}
-                            className={`bg-brand-deep hover:bg-brand-deep/85 inline-flex min-h-12 items-center rounded-md px-6 font-semibold text-white ${focus}`}
-                            {...external}
-                        >
-                            Message us on Facebook
-                        </a>
-                        <a
-                            href="#apps"
-                            className={`text-brand-deep inline-flex min-h-12 items-center font-semibold underline-offset-4 hover:underline ${focus}`}
-                        >
-                            See all apps
-                        </a>
+                    <div className="self-start">
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                            <a
+                                href={FACEBOOK_URL}
+                                className={`bg-brand-deep hover:bg-brand-deep/85 inline-flex min-h-12 items-center rounded-md px-6 font-semibold text-white ${focus}`}
+                                {...external}
+                            >
+                                Message us on Facebook
+                            </a>
+                            <a
+                                href="#apps"
+                                className={`text-brand-deep inline-flex min-h-12 items-center font-semibold underline-offset-4 hover:underline ${focus}`}
+                            >
+                                See all apps
+                            </a>
+                        </div>
+                        <Image
+                            src="/assets/images/clay-offers.webp"
+                            alt="A cash register, a laptop, a phone and a game controller made of clay"
+                            width={1320}
+                            height={460}
+                            loading="eager"
+                            sizes="(min-width: 1024px) 430px, (min-width: 640px) 448px, 100vw"
+                            className="mt-4 h-auto w-full max-w-md lg:mt-0"
+                        />
                     </div>
                 </section>
 
@@ -135,7 +146,7 @@ export default function HomePage() {
 
                 <section aria-labelledby="systems" className="mx-auto max-w-6xl px-5 pb-20">
                     <h2 id="systems" className="font-display text-brand-deep text-3xl font-semibold">
-                        Websites and capstone systems
+                        Systems and websites
                     </h2>
                     <p className="mt-2 text-neutral-700">Open any of them to see it live.</p>
                     <ul className="mt-6 border-t border-neutral-200">
@@ -154,21 +165,31 @@ export default function HomePage() {
                 </section>
 
                 <section aria-labelledby="thanks" className="bg-brand-deep text-white">
-                    <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-                        <h2 id="thanks" className="font-display text-4xl font-semibold sm:text-5xl">
-                            Thank you!
-                        </h2>
-                        <p className="mt-4 max-w-xl text-lg text-white/90">
-                            Salamat sa lahat ng gumagamit ng apps namin. For questions or if you want your own app, website or capstone, message us on
-                            our Facebook page, Student Web Solutions.
-                        </p>
-                        <a
-                            href={FACEBOOK_URL}
-                            className={`text-brand-deep mt-8 inline-flex min-h-12 items-center rounded-md bg-white px-6 font-semibold hover:bg-white/90 ${focus}`}
-                            {...external}
-                        >
-                            Message us on Facebook
-                        </a>
+                    <div className="mx-auto grid max-w-6xl items-center gap-x-12 gap-y-10 px-5 py-16 sm:py-20 lg:grid-cols-2">
+                        <div>
+                            <h2 id="thanks" className="font-display text-4xl font-semibold sm:text-5xl">
+                                Thank you!
+                            </h2>
+                            <p className="mt-4 max-w-xl text-lg text-white/90">
+                                Salamat sa lahat ng gumagamit ng apps namin. For questions or if you want your own system, website, app or game,
+                                message us on our Facebook page, Student Web Solutions.
+                            </p>
+                            <a
+                                href={FACEBOOK_URL}
+                                className={`text-brand-deep mt-8 inline-flex min-h-12 items-center rounded-md bg-white px-6 font-semibold hover:bg-white/90 ${focus}`}
+                                {...external}
+                            >
+                                Message us on Facebook
+                            </a>
+                        </div>
+                        <Image
+                            src="/assets/images/clay-salamat.webp"
+                            alt="Salamat po! in clay letters, with a clay heart"
+                            width={1080}
+                            height={420}
+                            sizes="(min-width: 1024px) 532px, (min-width: 640px) 512px, 100vw"
+                            className="h-auto w-full max-w-lg lg:max-w-none"
+                        />
                     </div>
                 </section>
 

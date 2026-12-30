@@ -3,7 +3,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Oswald } from 'next/font/google';
 
-import { MARK_PATH, SITE_NAME, SITE_URL } from '@/lib/site';
+import { MARK_PATH, SHARE_PATH, SITE_NAME, SITE_URL } from '@/lib/site';
 
 import './globals.css';
 
@@ -22,7 +22,7 @@ const oswald = Oswald({
     display: 'swap',
 });
 
-const description = 'Mobile apps, websites, games and capstone systems, made in the Philippines by Prince Sanguan.';
+const description = 'Custom business systems, websites, mobile apps and games, made in the Philippines by Prince Sanguan.';
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
         url: '/',
         title: SITE_NAME,
         description,
-        images: [{ url: MARK_PATH, width: 512, height: 512, alt: SITE_NAME }],
+        images: [{ url: SHARE_PATH, width: 1200, height: 630, alt: `${SITE_NAME}: We don't hand over demos. We hand over systems.` }],
     },
-    twitter: { card: 'summary', title: SITE_NAME, description, images: [MARK_PATH] },
+    twitter: { card: 'summary_large_image', title: SITE_NAME, description, images: [SHARE_PATH] },
     icons: { icon: MARK_PATH, shortcut: MARK_PATH, apple: MARK_PATH },
 };
 

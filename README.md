@@ -1,6 +1,6 @@
 # Student Web Solutions
 
-One-page site for Student Web Solutions: our apps, our websites and capstone systems, and a link to
+One-page site for Student Web Solutions: our apps, our systems and websites, and a link to
 the Facebook page.
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · fully static, no database.
