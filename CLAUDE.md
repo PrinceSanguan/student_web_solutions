@@ -6,12 +6,23 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 
 ## Stack
 
-Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + shadcn/ui (Radix) and a
-handful of Aceternity components. A portfolio and catalog site for "Student Web Solutions" —
-ready-made capstone systems for Filipino students.
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4. A one-page site for
+"Student Web Solutions": our apps, our websites and capstone systems, and the Facebook page.
 
-**The site is fully static: no database, no auth, no writes.** The catalog is a JSON file in the
-repo. Everything except one optional API proxy is prerendered at build time.
+**The site is fully static: no database, no auth, no writes.**
+
+## The homepage (read this first)
+
+- `app/page.tsx` is the whole site. Its content is in `content/home.ts`.
+- The owner wants it simple: plain words, no tech stack, no animation, no SEO copy.
+- The offer and the six app banners must fit on the first screen without scrolling, on a 1366x620
+  viewport and on a 360x640 phone.
+- Never show a price anywhere, including inside banner images.
+- List only our own work. Never add client or employer sites or screenshots.
+- Colours and the Oswald headline font come from the brand kit and match the app banners.
+- `SITE_URL` is fixed in `lib/site.ts`. It is not an environment variable any more.
+- `/capstone` and `/services` redirect to `/` in `next.config.ts`. The catalog, services, SEO and
+  `components/ui` sections below describe code that is still in the repo but unreachable.
 
 This is a port of a Laravel 12 + Inertia 2 app that still lives at
 `D:\boilerplate\StudentWebSolutions`. When something here looks arbitrary, that is usually why —
@@ -179,12 +190,7 @@ was a `router.push()` in an `onClick`. Those are fixed; keep them fixed.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | yes in production | canonical URLs, sitemap, Open Graph, JSON-LD |
 | `CLARITY_API_TOKEN` | optional | only `/api/clarity-analytics` uses it |
-
-**`NEXT_PUBLIC_SITE_URL` is read at build time.** Unset, the site publishes
-`http://localhost:3000` as its canonical URL — which is exactly what the first Vercel deploy did.
-Set it in the host's environment variables and rebuild; changing it after a build has no effect.
 
 ## Deploying
 

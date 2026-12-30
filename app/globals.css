@@ -11,8 +11,11 @@
      */
     --font-sans:
         var(--font-inter), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-syne: var(--font-syne-google), 'Syne', sans-serif;
-    --font-dm-sans: var(--font-dm-sans-google), 'DM Sans', sans-serif;
+    --font-display: var(--font-oswald), 'Arial Narrow', sans-serif;
+
+    /* Brand kit colours */
+    --color-brand-deep: #004435;
+    --color-brand-mint: #00c39a;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);

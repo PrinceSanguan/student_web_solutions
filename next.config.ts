@@ -19,6 +19,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+    // The site is one page now. Old links still land somewhere useful.
+    async redirects() {
+        return [
+            { source: '/capstone/:path*', destination: '/#systems', permanent: false },
+            { source: '/services/:path*', destination: '/#thanks', permanent: false },
+        ];
+    },
     async headers() {
         return [{ source: '/:path*', headers: securityHeaders }];
     },
