@@ -14,18 +14,21 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4. A one-page sit
 ## The homepage (read this first)
 
 - `app/page.tsx` is the whole site. Its content is in `content/home.ts`.
-- The owner wants it simple: plain words, no tech stack, no animation, no SEO copy.
+- The owner wants it simple: plain words, no tech stack, no SEO copy.
 - The offer and the six app banners must fit on the first screen without scrolling, on a 1366x620
   viewport and on a 360x640 phone.
 - Lead with high-end business systems. Do not offer capstone or thesis work any more.
 - Never show a price anywhere, including inside banner images.
 - List only our own work. Never add client or employer sites or screenshots.
 - Colours and the Oswald headline font come from the brand kit and match the app banners.
-- The clay pictures are stills, not live 3D: `clay-offers.webp` (one model per offer, so update it if
-  `OFFERS` changes), `clay-salamat.webp`, and `sws-share.jpg` (the 1200x630 Facebook link preview).
-  Their sources are `clay/*.js`. three.js is not a dependency. To re-render, in an empty folder outside
-  the project run `npm install claymation@1.7.0 three@0.162.0`, then
-  `npx claymation <path>/clay/offers.js --still 0 --clear --ss 3 --out offers`, and save the PNG as WebP.
+- Clay is the one animation style, and the owner wants plenty of it. Every loop is a pre-rendered WebP in
+  `public/assets/clay`, shown by `components/clay.tsx`; there is no three.js on the page. Each has a
+  `-still.webp` for reduced motion and the "Stop the animations" box. Keep them lazy-loaded and small.
+- Clay sources are in `clay/`: `apps.js` has one model per app slug, `offers.js` one per `OFFERS` line and
+  `systems.js` one per `SYSTEMS` line, so a new app, offer or system needs a model too. To re-render, in an
+  empty folder outside the project run `npm install claymation@1.7.0 three@0.162.0`, then
+  `node clay/render.mjs <that folder> [name ...]`.
+- `sws-share.jpg` is the 1200x630 Facebook link preview.
 - `SITE_URL` is fixed in `lib/site.ts`. It is not an environment variable any more.
 - `/capstone` and `/services` redirect to `/` in `next.config.ts`. The catalog, services, SEO and
   `components/ui` sections below describe code that is still in the repo but unreachable.

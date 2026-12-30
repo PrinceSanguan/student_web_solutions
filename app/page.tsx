@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import { Clay } from '@/components/clay';
 import { ContributionChart } from '@/components/contribution-chart';
 import { APPS, OFFERS, SYSTEMS, TOP_APPS, type App } from '@/content/home';
 import { FACEBOOK_URL, GITHUB_URL, MARK_PATH, SITE_NAME, TIKTOK_URL } from '@/lib/site';
@@ -103,13 +104,11 @@ export default function HomePage() {
                                 See all apps
                             </a>
                         </div>
-                        <Image
-                            src="/assets/images/clay-offers.webp"
+                        <Clay
+                            name="offers"
                             alt="A cash register, a laptop, a phone and a game controller made of clay"
-                            width={1320}
-                            height={460}
-                            loading="eager"
-                            sizes="(min-width: 1024px) 430px, (min-width: 640px) 448px, 100vw"
+                            width={896}
+                            height={340}
                             className="mt-4 h-auto w-full max-w-md lg:mt-0"
                         />
                     </div>
@@ -129,14 +128,15 @@ export default function HomePage() {
                                     height={64}
                                     className="size-16 shrink-0 rounded-xl"
                                 />
-                                <div className="flex flex-col">
+                                <div className="flex min-w-0 flex-1 flex-col">
                                     <h3 className="text-lg font-semibold text-neutral-900">{app.name}</h3>
                                     <p className="mt-1 text-neutral-700">{app.line}</p>
                                     <div className="mt-2 mb-4">
                                         <AppMeta app={app} />
                                     </div>
-                                    <div className="mt-auto">
+                                    <div className="mt-auto flex items-end justify-between gap-3">
                                         <AppLinks app={app} />
+                                        <Clay name={app.slug} width={224} height={224} className="size-24 shrink-0 sm:-mt-8 sm:size-28" />
                                     </div>
                                 </div>
                             </li>
@@ -145,11 +145,22 @@ export default function HomePage() {
                 </section>
 
                 <section aria-labelledby="systems" className="mx-auto max-w-6xl px-5 pb-20">
-                    <h2 id="systems" className="font-display text-brand-deep text-3xl font-semibold">
-                        Systems and websites
-                    </h2>
-                    <p className="mt-2 text-neutral-700">Open any of them to see it live.</p>
-                    <ul className="mt-6 border-t border-neutral-200">
+                    <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                        <div className="md:pb-6">
+                            <h2 id="systems" className="font-display text-brand-deep text-3xl font-semibold">
+                                Systems and websites
+                            </h2>
+                            <p className="mt-2 text-neutral-700">Open any of them to see it live.</p>
+                        </div>
+                        <Clay
+                            name="systems"
+                            alt="A café cup, a barangay hall, a costume hat, a graduation cap and a certificate made of clay"
+                            width={1040}
+                            height={380}
+                            className="h-auto w-full max-w-lg md:w-3/5"
+                        />
+                    </div>
+                    <ul className="border-t border-neutral-200">
                         {SYSTEMS.map((system) => (
                             <li key={system.href} className="border-b border-neutral-200">
                                 <a href={system.href} className={`group flex items-center justify-between gap-6 py-4 ${focus}`} {...external}>
@@ -182,42 +193,44 @@ export default function HomePage() {
                                 Message us on Facebook
                             </a>
                         </div>
-                        <Image
-                            src="/assets/images/clay-salamat.webp"
+                        <Clay
+                            name="salamat"
                             alt="Salamat po! in clay letters, with a clay heart"
-                            width={1080}
-                            height={420}
-                            sizes="(min-width: 1024px) 532px, (min-width: 640px) 512px, 100vw"
+                            width={1040}
+                            height={460}
                             className="h-auto w-full max-w-lg lg:max-w-none"
                         />
                     </div>
                 </section>
 
                 <section aria-labelledby="github" className="mx-auto max-w-6xl px-5 py-16">
-                    <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-                        <Image
-                            src="/assets/images/prince-sanguan.webp"
-                            alt="Prince Sanguan"
-                            width={320}
-                            height={320}
-                            className="size-28 shrink-0 rounded-full"
-                        />
-                        <div>
-                            <h2 id="github" className="font-display text-brand-deep text-3xl font-semibold">
-                                Prince Sanguan
-                            </h2>
-                            <p className="mt-1 max-w-xl text-neutral-700">
-                                I build everything on this page. I made 2,600+ code updates on GitHub in 2026. Every green square is a day I wrote
-                                code.
-                            </p>
-                            <a
-                                href={GITHUB_URL}
-                                className={`text-brand-deep mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 ${focus}`}
-                                {...external}
-                            >
-                                See my GitHub
-                            </a>
+                    <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+                            <Image
+                                src="/assets/images/prince-sanguan.webp"
+                                alt="Prince Sanguan"
+                                width={320}
+                                height={320}
+                                className="size-28 shrink-0 rounded-full"
+                            />
+                            <div>
+                                <h2 id="github" className="font-display text-brand-deep text-3xl font-semibold">
+                                    Prince Sanguan
+                                </h2>
+                                <p className="mt-1 max-w-xl text-neutral-700">
+                                    I build everything on this page. I made 2,600+ code updates on GitHub in 2026. Every green square is a day I wrote
+                                    code.
+                                </p>
+                                <a
+                                    href={GITHUB_URL}
+                                    className={`text-brand-deep mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 ${focus}`}
+                                    {...external}
+                                >
+                                    See my GitHub
+                                </a>
+                            </div>
                         </div>
+                        <Clay name="cat" alt="A clay cat coding on a laptop" width={600} height={380} className="h-auto w-full max-w-72" />
                     </div>
                     <div className="mt-8">
                         <ContributionChart username="PrinceSanguan" />
@@ -225,12 +238,23 @@ export default function HomePage() {
                 </section>
             </main>
 
+            {/* The jeepney drives along the top edge of the footer. */}
+            <div className="overflow-hidden border-b border-neutral-200">
+                <div className="jeepney w-44 sm:w-56">
+                    <Clay name="jeepney" width={520} height={300} className="h-auto w-full" />
+                </div>
+            </div>
+
             <footer className="px-5 text-neutral-600">
-                <div className="mx-auto flex max-w-[69.5rem] flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-neutral-200 py-6 text-sm">
+                <div className="mx-auto flex max-w-[69.5rem] flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6 text-sm">
                     <p>
                         © {new Date().getFullYear()} {SITE_NAME}
                     </p>
-                    <div className="flex gap-6">
+                    <div className="flex flex-wrap items-center gap-x-6">
+                        <label className="hover:text-brand-deep flex cursor-pointer items-center gap-2 py-2">
+                            <input id="stop-clay" type="checkbox" className="accent-brand-deep size-4" />
+                            Stop the animations
+                        </label>
                         <a href={TIKTOK_URL} className={`hover:text-brand-deep py-2 hover:underline ${focus}`} {...external}>
                             TikTok
                         </a>

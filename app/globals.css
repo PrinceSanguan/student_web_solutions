@@ -191,6 +191,52 @@ html {
 }
 
 /*
+ * Clay animations (components/clay.tsx). The still replaces the loop when the device asks for less motion or
+ * the "Stop the animations" box in the footer is ticked. No JavaScript involved.
+ */
+.clay-still {
+    display: none;
+}
+
+/* Twelve steps a second, the same rate as the clay itself. */
+.jeepney {
+    animation: jeepney 14s steps(168) infinite;
+}
+
+@keyframes jeepney {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100vw);
+    }
+}
+
+html:has(#stop-clay:checked) {
+    .clay-loop {
+        display: none;
+    }
+    .clay-still {
+        display: block;
+    }
+    .jeepney {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clay-loop {
+        display: none;
+    }
+    .clay-still {
+        display: block;
+    }
+    .jeepney {
+        animation: none;
+    }
+}
+
+/*
  * Toast progress bar. A CSS animation rather than a motion one so that
  * `animationPlayState` can freeze it while the toast is hovered — see
  * `components/ui/toast.tsx`.
